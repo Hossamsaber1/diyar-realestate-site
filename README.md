@@ -1,50 +1,32 @@
 # Diyar - demo real-estate website
 
-Demo company website from the portfolio of demo company sites by Hossam Saber.
-A premium real-estate marketing site (RTL Arabic), fully editable from the
-WordPress admin, shipped as a single hardened Docker image.
+A premium real-estate marketing site in Arabic (RTL), fully editable from the WordPress admin: every listing, headline and photo. Shipped as a single hardened Docker image.
 
 ![Homepage preview](docs/mockup.jpg)
 
-Full-page captures: [desktop](docs/screenshot-desktop.jpg) | [mobile](docs/screenshot-mobile.jpg)
+Part of the portfolio of demo company sites by Hossam Saber.
 
-## Stack
-
-- **CMS:** WordPress 6.x (block theme, Site Editor) - every text and image editable from wp-admin.
-- **Database:** SQLite (bundled) - no MySQL container needed. On shared hosting with MySQL, standard WordPress works; the theme is database-agnostic.
-- **Forms:** Contact Form 7 (bundled, auto-seeded property-inquiry form).
-- **Proxy:** Caddy 2 - automatic HTTPS, security headers, gzip.
-- **CI:** GitHub Actions builds the image and gates on a Trivy scan (fails on HIGH/CRITICAL).
-
-## Run it locally
+## Run it in five minutes
 
 ```bash
 docker compose up -d
-# open http://localhost:8080 -> WordPress installer (site title + admin user)
 ```
 
-## Run it on a VPS (auto-HTTPS)
+Open http://localhost:8080 and finish the WordPress installer (site title and an admin user, two
+minutes). `wp-admin` already uses the `diyar` theme.
 
-```bash
-DOMAIN=diyar.example.com HTTP_PORT=80 docker compose up -d
-```
+On a VPS: `DOMAIN=example.com HTTP_PORT=80 docker compose up -d` gets a certificate from Caddy
+once the domain points at the server.
 
-## Security
+## Docs
 
-- Automatic HTTPS + CSP/security headers (Caddy and app level).
-- Login rate limiting, neutral login errors, XML-RPC off, author-enumeration blocked (mu-plugin).
-- `DISALLOW_FILE_EDIT`, minor core auto-updates, non-public database directory, no directory indexes.
-- Trivy scan gate in CI. Fonts bundled locally (no third-party requests).
-
-## Editing content
-
-- Any headline/paragraph: Site Editor, click and type.
-- Property photos, prices, tags, specs: click each block and edit, or duplicate a card.
-- Inquiry form fields: Contact > استفسار عن عقار.
-- Colors and fonts site-wide: Site Editor > Styles.
-
-## For clients: who pays for hosting?
-
-The client pays the host directly; hosting setup is a paid service we deliver.
-See `docs/DEPLOY-hostinger.md` for the standard Hostinger-style setup
-(shared hosting or VPS).
+| Page | What it covers |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | the stack and the project layout |
+| [docs/cost.md](docs/cost.md) | who pays for hosting |
+| [docs/deploy-hostinger.md](docs/deploy-hostinger.md) | the standard Hostinger-style setup we hand over |
+| [docs/deploy.md](docs/deploy.md) | put it on a VPS with automatic HTTPS |
+| [docs/overview.md](docs/overview.md) | the demo in one page |
+| [docs/security.md](docs/security.md) | what is hardened and how |
+| [docs/setup.md](docs/setup.md) | run it locally and edit content |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | known problems and what to do about them |
